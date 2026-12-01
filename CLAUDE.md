@@ -7,9 +7,17 @@ Personal training repo for interview-style coding challenges and Swift fundament
 1. **Actually create the files.** Never answer with only a chat description, an artifact, or a doc. Write the playground into the repo.
 2. **The owner wants the file in the main checkout:** `/Users/dom/Documents/AppDevelopment/Playgrounds/<TopicFolder>/<StoryName>(N).playground/`, so they can open it right away. If the session runs in a git worktree and writes to the main checkout are blocked, write it in the worktree instead and say so up front, giving the full absolute path and how to get it into the main folder. Never leave the owner unable to find the file.
 3. **Ask for the difficulty (1-10) if it wasn't given.** Never assume one.
-4. **Look at the topic folder first.** Don't repeat a problem that already exists there.
+4. **Look at the topic folder first.** Don't repeat a problem that already exists there, unless the owner says they don't mind a repeat. If they do, a plain version of the topic is fine.
 5. **Verify before handing over** (see Verification).
 6. Keep the reply short: the path, the challenge titles, and the difficulty. No long explanations.
+
+### Working rules (learned the hard way)
+- **Find the folder first.** The owner often gives a relative path like `documents/appdevelopment/playgrounds/binarysearch`. That means this repo, `~/Documents/AppDevelopment/Playgrounds/BinarySearch/`, matched case-insensitively. It never means the current working directory or a git worktree. Look in `~/Documents` before writing anything, and read this file.
+- **A simple request gets the plain version.** "A binary search challenge" means ordinary searching in a sorted array. Do not invent a different problem (square roots, peaks, grids) or a clever angle, and do not wrap the problem in extra mechanics.
+- **Every challenge in a file must be a different problem.** Two challenges that are the same algorithm with a different return value (for example "return the index or -1" and "return the insert position") do not count as two challenges. Use fewer challenges rather than near-duplicates.
+- **A question gets an answer, not an edit.** If the owner asks why, how, or what, reply in text only. Do not change any file unless they clearly tell you to.
+- **Never overwrite or delete a playground that already exists.** The owner solves challenges inside these files in Xcode, so the file on disk may contain their own code. Read its current contents first, and never rebuild it from a scratch copy. To redo a challenge, make a new file or ask. If you need to remove something, remove only files you created in this session, and only after checking that the owner hasn't edited them.
+- **Don't act on your own ideas.** Don't save memory notes, edit config files, or make other changes the owner didn't ask for. If you think something should change, say so and wait.
 
 ### Topic folders
 `BinarySearch/`, `BinaryTree/`, `Hashing/`, `HigherOrderFunctions/`, `LinkedList/`, `MatrixTraversal/`, `SlidingWindow/`, `Stacks/`, `TwoPointers/`, and `SwiftDev/` (Swift language topics, not algorithms). `CoreLocation/` also exists.

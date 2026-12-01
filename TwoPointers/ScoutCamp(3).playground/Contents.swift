@@ -44,11 +44,12 @@ let suppliesC: [Int] = [300]                             // only one item — no
 // MARK: Your solution (Challenge 1)
 
 func canFillPack(_ weights: [Int], target: Int) -> Bool {
+
     var left = 0
     var right = weights.count - 1
     
-    while left <= right {
-        let combined = weights[left] + weights[right]
+    while left < right {
+        var combined = weights[left] + weights[right]
         if combined == target {
             return true
         } else if combined < target {

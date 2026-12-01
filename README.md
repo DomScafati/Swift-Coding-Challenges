@@ -22,4 +22,4 @@ Each challenge lives in a named Swift playground filed under its topic folder. C
 - **SwiftDev/Networking/** — Codable, URLSession, API architecture
 
 ## Difficulty Scale
-Challenges are rated 1–10 and included in the filename — e.g. `TheBeacon(2)`, `OrbitalCommand(7)`.
+Challenges are rated 1–5 and included in the filename — e.g. `TheBeacon(2)`, `OrbitalCommand(4)`.
