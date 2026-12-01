@@ -23,16 +23,6 @@ import Foundation
 
  Task: Given an array of daily sales figures and a window size K,
  return the highest combined total across any K consecutive days.
-
- Requirements:
- 1. Implement: func bestWindow(_ sales: [Int], days k: Int) -> Int
-    - Sum the first K elements to get your starting window total
-    - Slide the window forward one day at a time:
-        drop the oldest day (the one leaving the left side)
-        add the newest day (the one entering the right side)
-    - After each slide, check if the new total beats your current best
-    - Return the highest total found
-    - You can assume sales.count >= k and k >= 1
  */
 
 // MARK: Pre-defined (do not modify)
@@ -44,20 +34,20 @@ let stallC: [Int] = [100, 200, 50]                  // k=1 → best single day =
 // MARK: Your solution (Challenge 1)
 
 func bestWindow(_ sales: [Int], days k: Int) -> Int {
-    var highestTotal = 0
     var windowSum = 0
-    
-    for num in stride(from: 0, through: k, by: 1) {
-        highestTotal += num
+    for i in 0..<k {
+        windowSum += sales[i]
     }
     
-    for num in k...sales.count {
-         windowSum = windowSum - sales[num - k] + sales[num]
-        if windowSum > highestTotal {
-            highestTotal = windowSum
-        }
+    var best = windowSum
+    
+    for i in k..<sales.count {
+        windowSum += sales[i]
+        windowSum -= sales [i - k]
+        
+        best = max(windowSum, best)
     }
-    return highestTotal
+    return best
 }
 
 
@@ -80,13 +70,6 @@ func bestWindow(_ sales: [Int], days k: Int) -> Int {
  Task: Given an array of daily sales, a window size K, and a target,
  return the number of K-day windows whose total is strictly greater
  than the target.
-
- Requirements:
- 1. Implement: func strongWindows(_ sales: [Int], days k: Int, target: Int) -> Int
-    - Use the same sliding approach as Challenge 1
-    - Instead of tracking the best, keep a running count
-    - Increment the count each time a window total is greater than the target
-    - Return the final count
  */
 
 // MARK: Pre-defined (do not modify)
@@ -97,11 +80,33 @@ let recordC: [Int] = [5, 5, 5, 5]                   // k=2, target=20  → windo
 
 // MARK: Your solution (Challenge 2)
 
+func strongWindows(_ sales: [Int], days k: Int, target: Int) -> Int {
+    var strongDays = 0
+    var windowSum = 0
+    
+    for i in 0..<k {
+        windowSum += sales[i]
+        if windowSum >= target {
+            strongDays += 1
+        }
+    }
+    
+    for i in k..<sales.count {
+        windowSum += sales[i]
+        windowSum -= sales[i - k]
+        
+        if windowSum >= target {
+            strongDays += 1
+        }
+    }
+    
+    return strongDays
+}
 
 
 // MARK: Tests (Challenge 2) — uncomment as you go
 
-// assert(strongWindows(recordA, days: 3, target: 160) == 2)
-// assert(strongWindows(recordB, days: 2, target: 45) == 2)
-// assert(strongWindows(recordC, days: 2, target: 20) == 0)
-// print("Challenge 2 passed!")
+ assert(strongWindows(recordA, days: 3, target: 160) == 2)
+ assert(strongWindows(recordB, days: 2, target: 45) == 2)
+ assert(strongWindows(recordC, days: 2, target: 20) == 0)
+ print("Challenge 2 passed!")
