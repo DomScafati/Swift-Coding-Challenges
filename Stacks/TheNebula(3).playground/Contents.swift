@@ -35,22 +35,40 @@ import Foundation
 // MARK: Your solution (Challenge 1)
 
 
+struct Stack<T> {
+    private var stack: [T] = []
+    var isEmpty: Bool {
+        return stack.isEmpty
+    }
+    
+    mutating func push(_ value: T) {
+        stack.append(value)
+    }
+    
+    mutating func pop() -> T? {
+        return stack.popLast()
+    }
+    
+    func peek() -> T? {
+        return stack.last
+    }
+}
 
 // MARK: Tests (Challenge 1) — uncomment as you go
 
-//var stack = Stack<Int>()
-//assert(stack.isEmpty == true)
-//stack.push(1)
-//stack.push(2)
-//stack.push(3)
-//assert(stack.peek() == 3)
-//assert(stack.pop() == 3)
-//assert(stack.pop() == 2)
-//assert(stack.isEmpty == false)
-//assert(stack.pop() == 1)
-//assert(stack.isEmpty == true)
-//assert(stack.pop() == nil)
-//print("Challenge 1 passed!")
+var stack = Stack<Int>()
+assert(stack.isEmpty == true)
+stack.push(1)
+stack.push(2)
+stack.push(3)
+assert(stack.peek() == 3)
+assert(stack.pop() == 3)
+assert(stack.pop() == 2)
+assert(stack.isEmpty == false)
+assert(stack.pop() == 1)
+assert(stack.isEmpty == true)
+assert(stack.pop() == nil)
+print("Challenge 1 passed!")
 
 
 // ============================================================
@@ -78,14 +96,28 @@ let thrusterLog = [1, 2, 3, 4, 5]
 
 // MARK: Your solution (Challenge 2)
 
+func reverseSequence(_ commands: [Int]) -> [Int] {
+    var stack = Stack<Int>()
+    var result = [Int]()
+    
+    for num in commands {
+        stack.push(num)
+    }
+    
+    while !stack.isEmpty {
+        result.append(stack.pop() ?? 0)
+    }
+    
+    return result
+}
 
 
 // MARK: Tests (Challenge 2) — uncomment as you go
 
-//assert(reverseSequence(thrusterLog) == [5, 4, 3, 2, 1])
-//assert(reverseSequence([7]) == [7])
-//assert(reverseSequence([]) == [])
-//print("Challenge 2 passed!")
+assert(reverseSequence(thrusterLog) == [5, 4, 3, 2, 1])
+assert(reverseSequence([7]) == [7])
+assert(reverseSequence([]) == [])
+print("Challenge 2 passed!")
 
 
 // ============================================================
@@ -113,6 +145,23 @@ let emptyCommand   = ""         // expected: true
 
 // MARK: Your solution (Challenge 3)
 
+func systemCheck(_ commands: String) -> Bool {
+    var stack = Stack<Character>()
+    for token in commands {
+        
+        if token == "(" ||
+            token == "{" ||
+            token == "[" {
+            stack.push(token)
+        } else if token == ")" ||
+                    token == "}" ||
+                    token == "]" {
+            stack.pop()
+        }
+    }
+    
+    return false
+}
 
 
 // MARK: Tests (Challenge 3) — uncomment as you go
