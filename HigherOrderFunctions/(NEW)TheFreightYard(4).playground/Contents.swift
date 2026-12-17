@@ -23,17 +23,17 @@ import Foundation
  The manifest printer produces one line per wagon, with four fields
  separated by commas: the wagon ID, the cargo, the weight in tonnes,
  and the status.
-
-     W101,coal,40,OK
-
+ 
+ W101,coal,40,OK
+ 
  Some weights could not be read by the printer and show up as "?".
  Those wagons can't be counted. An empty manifest has no wagons.
-
+ 
  Return the combined weight, in tonnes, of every wagon carrying the
  given cargo. If no wagon carries it, return 0.
-
+ 
  func totalTonnes(of cargo: String, in manifest: String) -> Int
-
+ 
  Hint: split the text into lines, then each line into fields. Casting
  the weight to an Int can fail, and compactMap throws away failures.
  */
@@ -55,33 +55,34 @@ W108,timber,18,OK
 // MARK: Your solution (Challenge 1)
 
 func totalTonnes(of cargo: String, in manifest: String) -> Int {
-    var total = 0
-    guard !manifest.isEmpty else { return total }
     
-    manifest.components(separatedBy: "\n").map { line in
-        var fixed = line.components(separatedBy: ",")
-        var id = fixed[0]
-        var type = fixed[1]
-        var status = fixed[3]
-        
-        if type == cargo,
-           let weight = Int(fixed[2]) {
-            total += weight
-        }
+    var rows: [String] = manifest.components(separatedBy: "\n")
+    var fields: [[String]] = rows.map { column in
+        return column.components(separatedBy: ",")
     }
     
-    return total
+    var final = fields.reduce(0, { partialResult, row in
+        
+        guard row.count == 4,
+              row[1] == cargo,
+              let weight = Int(row[2]) else {
+            return partialResult
+        }
+        return partialResult + weight
+    })
+    
+    return final
 }
 
 
 // MARK: Tests (Challenge 1) — uncomment as you go
-
+//
  assert(totalTonnes(of: "coal", in: manifest) == 120)     // W106 is skipped
  assert(totalTonnes(of: "grain", in: manifest) == 55)     // 25 + 30
  assert(totalTonnes(of: "timber", in: manifest) == 18)    // W104 is skipped
  assert(totalTonnes(of: "iron", in: manifest) == 0)       // nobody carries iron
  assert(totalTonnes(of: "coal", in: "") == 0)             // empty manifest
- print("Challenge 1 passed!")
+print("Challenge 1 passed!")
 
 
 // ============================================================
@@ -90,18 +91,18 @@ func totalTonnes(of cargo: String, in manifest: String) -> Int {
 /*
  The weighbridge scales write each reading as a line of key=value
  pairs separated by spaces. The order of the pairs is always the same:
-
-     wagon=W101 weight=52 limit=50
-
+ 
+ wagon=W101 weight=52 limit=50
+ 
  A wagon is overweight if its weight is strictly greater than its
  limit. Weights the scales failed to read are written as "?", and
  those wagons are skipped.
-
+ 
  Return the IDs of every overweight wagon, in the same order they
  appear in the readings.
-
+ 
  func overweightWagons(in readings: String) -> [String]
-
+ 
  Hint: split each line on spaces, then split each piece on "=" to
  separate the key from its value.
  */
@@ -121,38 +122,41 @@ wagon=W106 weight=47 limit=45
 // MARK: Your solution (Challenge 2)
 
 func overweightWagons(in readings: String) -> [String] {
-    var overweightWagons = [String]()
+    var overweightWagon = [String]()
     
-    var lines: [String] = readings.components(separatedBy: "\n")
-    var fields: [[String]] = lines.map { line in
+    let lines: [String] = readings.components(separatedBy: "\n")
+    let fields: [[String]] = lines.map { line in
         return line.components(separatedBy: " ")
     }
-    var fullSeparated: [[[String]]] = fields.map { line in
-        return line.map { part in
-            part.components(separatedBy: "=")
+    let fullySeparated: [[[String]]] = fields.map { field in
+        field.map { token in
+            return token.components(separatedBy: "=")
         }
     }
     
-    fullSeparated.forEach { line in
-        guard line.count == 3,
-              let weight = Int(line[1][1]),
-              let limit = Int(line[2][1]),
-              weight > limit
-        else { return }
-        overweightWagons.append(line[0][1])
-    }
+    fullySeparated.forEach { line in
+        guard line.count == 3 else { return }
         
-    return overweightWagons
+        var id = line[0][1]
+        if let weight = Int(line[1][1]),
+           let limit = Int(line[2][1]) {
+            if weight > limit {
+                overweightWagon.append(id)
+            }
+        }
+    }
+    
+    return overweightWagon
 }
 
-// MARK: Tests (Challenge 2) — uncomment as you go
 
+// MARK: Tests (Challenge 2) — uncomment as you go
  assert(overweightWagons(in: readings) == ["W101", "W104", "W106"])
  assert(overweightWagons(in: "wagon=W201 weight=30 limit=30") == [])        // equal to the limit is fine
  assert(overweightWagons(in: "wagon=W202 weight=? limit=10") == [])         // unreadable weight
  assert(overweightWagons(in: "wagon=W203 weight=11 limit=10") == ["W203"])  // a single overweight wagon
  assert(overweightWagons(in: "") == [])
- print("Challenge 2 passed!")
+print("Challenge 2 passed!")
 
 
 // ============================================================
@@ -163,18 +167,18 @@ func overweightWagons(in readings: String) -> [String] {
  Each line has the platform number, a colon, and then the wagon IDs
  separated by spaces. A platform with nothing on it has no IDs after
  the colon.
-
-     Platform 3: W104 W105 W106
-     Platform 4:
-
+ 
+ Platform 3: W104 W105 W106
+ Platform 4:
+ 
  The night shift is only responsible for platforms from a certain
  number upwards.
-
+ 
  Return the IDs of every wagon waiting on a platform numbered
  `minPlatform` or higher, in the order they appear on the board.
-
+ 
  func wagons(onBoard board: String, fromPlatform minPlatform: Int) -> [String]
-
+ 
  Hint: each line gives you a platform number and a list of IDs, and
  flatMap can turn a list of lists into one list.
  */

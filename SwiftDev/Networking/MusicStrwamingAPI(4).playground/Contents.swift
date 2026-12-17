@@ -8,14 +8,14 @@ import Foundation
  
  Requirements:
  Track
-
+ 
  title and artistName must not be nil — if missing, do not allow Track to initialize
  durationSeconds must not be nil — if missing, do not allow Track to initialize
  albumArtURL is optional
  If genres is missing or empty, default to []
-
+ 
  StreamingPlatform enum
-
+ 
  Supported platforms are spotify ("SPOTIFY"), appleMusic ("APPLE_MUSIC")
  Any other string should decode as unknown
  
@@ -93,15 +93,6 @@ extension Track: Decodable {
         } else {
             self.releasedAt = nil
         }
-        
-        if let genres = try? container.decode([String].self, forKey: .genres) {
-            self.genres = genres
-        } else {
-            self.genres = []
-        }
-        
-        // instructions unclear on how to handle the following
-        self.platform = try container.decode(StreamingPlatform.self, forKey: .platform)
     }
     
     enum CodingKeys: String, CodingKey {
@@ -115,21 +106,8 @@ extension Track: Decodable {
     }
 }
 
-extension StreamingPlatform: Decodable {
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        
-        let string = try container.decode(String.self)
-        switch string {
-        case "SPOTIFY": self = .spotify
-        case "APPLE_MUSIC": self = .appleMusic
-        default: self = .unknown
-        }
-    }
-}
-
 // MARK: - Tests (uncomment as you go)
-
+//
 let decoder = JSONDecoder()
 do {
     let track1 = try decoder.decode(Track.self, from: fullJSON)
