@@ -46,21 +46,19 @@ func findShipment(_ ledger: [Int], target: Int) -> Int {
     var right = ledger.count - 1
     
     while left <= right {
-        var middle = (left + right)/2
-        var guess = ledger[middle]
+        let middle = (left + right) / 2
         
-        if guess == target {
+        if ledger[middle] == target {
             return middle
-        } else if guess < target {
-            left = middle + 1
-        } else {
+        } else if ledger[middle] > target {
             right = middle - 1
+        } else {
+            left = middle + 1
         }
     }
     
     return -1
 }
-
 
 // MARK: Tests (Challenge 1) — uncomment as you go
  assert(findShipment(ledger, target: 520) == 4)        // found in the middle

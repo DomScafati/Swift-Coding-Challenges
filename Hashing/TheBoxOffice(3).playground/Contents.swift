@@ -42,19 +42,19 @@ let bookings = [
 
 func topBilling(_ bookings: [String]) -> String {
     var dict = [String: Int]()
-    var highest = ("", 0)
+    var highest = bookings[0]
     
-    for name in bookings {
-        dict[name, default: 0] += 1
-        
-        // force unwrapping is okay since i'm always instantiating a value above
-        if dict[name]! > highest.1 {
-            highest.0 = name
-            highest.1 = dict[name]!
+    bookings.forEach { film in
+        dict[film, default: 0] += 1
+    }
+    
+    dict.forEach { film, count in
+        if count > dict[highest]! {
+            highest = film
         }
     }
     
-    return highest.0
+    return highest
 }
 
 // MARK: Tests (Challenge 1) — uncomment as you go

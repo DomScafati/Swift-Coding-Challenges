@@ -197,6 +197,13 @@ Platform 10: W109
 
 // MARK: Your solution (Challenge 3)
 
+func wagons(onBoard board: String, fromPlatform minPlatform: Int) -> [String] {
+    let lines: [String] = board.components(separatedBy: "\n")
+    let platforms: [[String]] = lines.map { platform in
+        return platform.components(separatedBy: ":")
+    }
+    let finalized 
+}
 
 
 // MARK: Tests (Challenge 3) — uncomment as you go
